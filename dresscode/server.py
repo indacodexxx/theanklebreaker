@@ -7,7 +7,7 @@ if DB:
     try:
         import psycopg
     except ImportError:
-        subprocess.check_call([sys.executable,'-m','pip','install','psycopg[binary]==3.2.9'])
+        subprocess.check_call([sys.executable,'-m','pip','install','psycopg[binary]==3.2.13'])
         import psycopg
     with psycopg.connect(DB) as c:
         c.execute("CREATE TABLE IF NOT EXISTS dc_users (id text PRIMARY KEY,email text UNIQUE NOT NULL, salt text NOT NULL, password text NOT NULL, data jsonb NOT NULL DEFAULT '{}'::jsonb)")
