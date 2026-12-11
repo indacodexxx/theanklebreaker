@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: dresscode-studio
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: dresscode
+    buildCommand: python -m pip install 'psycopg[binary]==3.2.9' && python -m py_compile dresscode/server.py
+    startCommand: python dresscode/server.py
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dresscode-accounts
+          property: connectionString
+databases:
+  - name: dresscode-accounts
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: '16'
+    databaseName: dresscode_accounts
+    user: dresscode_accounts_user
+    ipAllowList: []
